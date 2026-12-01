@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Posture Analyst - Production Preview</title>
+<style>
+:root{--navy:#0b1f33;--navy-2:#123b63;--canvas:#eef3f7;--panel:#fff;--line:#dde7ef;--text:#18344f;--muted:#71869a;--green:#14866d;--amber:#d39a22;--red:#cf4c4c;--blue:#3e7aa9}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--canvas);color:var(--text);min-height:100vh}
+.shell{display:grid;grid-template-columns:238px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--navy);color:#fff;padding:24px 18px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.brand{display:flex;gap:11px;align-items:center;padding:0 8px 24px;border-bottom:1px solid rgba(255,255,255,.09)}.brand-mark{width:38px;height:38px;border-radius:10px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:800}.brand strong{display:block;font-size:14px}.brand small{display:block;color:#9fb3c7;margin-top:3px;font-size:11px}.nav{padding:20px 0}.nav-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:8px;color:#afc2d4;font-size:13px;margin-bottom:4px}.nav-item.active{background:rgba(255,255,255,.1);color:#fff}.nav-icon{width:22px;text-align:center}.sidebar-foot{margin-top:auto;font-size:11px;color:#94aabd}.main{min-width:0}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px}.topbar h1{font-size:20px;margin:0}.top-actions{display:flex;align-items:center;gap:12px}.demo-pill{background:#fff7df;color:#86600b;border:1px solid #efd99d;border-radius:999px;padding:7px 10px;font-size:11px;font-weight:800;letter-spacing:.04em}.live-pill{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(20,134,109,.11)}
+.content{padding:24px 32px 32px;max-width:1500px;margin:auto}.banner{display:flex;justify-content:space-between;align-items:center;border:1px solid #b9dfd4;background:#edf8f5;color:#176956;border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:13px}.banner strong{font-size:12px}.banner.demo{background:#fff8df;border-color:#edd98e;color:#72520b}.grid{display:grid;gap:16px}.overview{grid-template-columns:minmax(280px,.9fr) repeat(3,minmax(150px,.6fr))}.row{grid-template-columns:minmax(0,1.55fr) minmax(290px,.75fr)}.metric-grid{grid-template-columns:repeat(4,1fr)}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 10px rgba(15,42,67,.025)}.card-head{padding:18px 20px 10px;display:flex;justify-content:space-between;align-items:flex-start}.card-head h2{font-size:14px;margin:0}.card-head small{color:var(--muted)}.card-body{padding:10px 20px 20px}.status-card{min-height:176px;border-top:4px solid var(--green)}.status-card.pending{border-top-color:var(--amber)}.status-card.alert{border-top-color:var(--red)}.status-card.empty{border-top-color:#7890a5}.status-card.unknown{border-top-color:#8aa0b3}.status-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800}.state-row{display:flex;align-items:center;gap:12px;margin-top:10px}.state-orb{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#e8f5f1;color:var(--green);font-size:18px}.state-card.pending .state-orb{background:#fff4d8;color:#a97b12}.state-card.alert .state-orb{background:#fdeaea;color:var(--red)}.state-card.empty .state-orb{background:#edf1f5;color:#71869a}.state-name{font-size:26px;font-weight:800}.status-caption{margin-top:12px;color:var(--muted);font-size:12px}.metric{min-height:176px}.metric-value{font-size:29px;font-weight:800;letter-spacing:-.03em;margin-top:10px}.metric-value small{font-size:13px;color:var(--muted);letter-spacing:0}.trend{margin-top:10px;font-size:11px}.trend.up{color:var(--green)}.trend.warn{color:#ad7a11}.trend.neutral{color:var(--muted)}.spark{height:38px;margin-top:12px;display:flex;align-items:flex-end;gap:3px}.spark i{display:block;flex:1;border-radius:3px 3px 0 0;background:#b9d4c9}.spark i.hot{background:#e6c56f}.spark i.alert{background:#df9a9a}
+.chart-card .card-body{padding:4px 20px 16px}.chart-toolbar{display:flex;gap:8px}.seg{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:6px;padding:6px 9px;font-size:11px}.seg.active{background:var(--navy);border-color:var(--navy);color:#fff}.chart{height:250px;position:relative;border-bottom:1px solid var(--line);display:flex;align-items:flex-end;gap:5px;padding:20px 4px 0}.chart-line{position:absolute;left:0;right:0;border-top:1px dashed #e7edf3}.chart-line.one{bottom:25%}.chart-line.two{bottom:50%}.chart-line.three{bottom:75%}.bar-col{height:100%;flex:1;display:flex;align-items:flex-end;position:relative;z-index:2}.bar-stack{width:100%;display:flex;flex-direction:column-reverse;border-radius:5px 5px 0 0;overflow:hidden}.bar-part{width:100%;min-height:1px}.bar-part.within{background:var(--green)}.bar-part.pending{background:var(--amber)}.bar-part.alert{background:var(--red)}.bar-part.empty{background:#8095a7}.bar-part.unknown{background:#d8e1e8}.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;padding-top:8px}.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:11px;color:var(--muted)}.legend span{display:flex;align-items:center;gap:6px}.dot{width:8px;height:8px;border-radius:2px}.dot.within{background:var(--green)}.dot.pending{background:var(--amber)}.dot.alert{background:var(--red)}.dot.empty{background:#8095a7}.dot.unknown{background:#d8e1e8}
+.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.summary-item{padding:11px;border:1px solid var(--line);border-radius:8px}.summary-item span{display:block;font-size:10px;color:var(--muted);text-transform:uppercase}.summary-item strong{display:block;font-size:17px;margin-top:5px}.progress{height:7px;border-radius:99px;background:#edf2f6;margin-top:10px;overflow:hidden}.progress i{display:block;height:100%;border-radius:99px;background:var(--green);width:0}.alert-panel{margin-top:12px}.alert-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #edf2f6;font-size:12px}.alert-row:last-child{border:0}.alert-row strong{font-size:13px}.badge{border-radius:999px;padding:5px 8px;font-size:10px;font-weight:800}.badge.good{background:#e8f5f1;color:var(--green)}.badge.warn{background:#fff2d3;color:#996c12}.badge.alert{background:#fdeaea;color:var(--red)}
+button{font:inherit}.icon-button{border:1px solid var(--line);background:#fff;border-radius:8px;width:36px;height:36px;color:var(--muted);cursor:pointer}.mobile-menu{display:none}.nav-item{border:0;width:100%;text-align:left;background:transparent;font-family:inherit;cursor:pointer}.nav-item:hover{background:rgba(255,255,255,.07);color:#fff}.sidebar-backdrop{display:none}.footer{margin-top:18px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between}
+@media(max-width:1100px){.overview{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:1fr}.metric-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.shell{grid-template-columns:1fr}.sidebar{position:fixed;left:-260px;width:238px;z-index:30;transition:.2s}.sidebar.open{left:0}.sidebar-backdrop{position:fixed;inset:0;background:rgba(7,20,32,.42);z-index:25}.sidebar-backdrop.open{display:block}.mobile-menu{display:block}.topbar{padding:0 16px}.topbar h1{font-size:16px}.content{padding:16px}.overview,.metric-grid{grid-template-columns:1fr}.summary{grid-template-columns:1fr}.demo-pill{display:none}.footer{display:block}.footer span{display:block;margin-top:5px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">PA</div><div><strong>Posture Analyst</strong><small>Desktop IoT Console</small></div></div>
+  <nav class="nav" aria-label="Preview navigation">
+    <button class="nav-item active" data-target="overview"><span class="nav-icon">▦</span> Overview</button>
+    <button class="nav-item" data-target="history"><span class="nav-icon">◷</span> Session history</button>
+    <button class="nav-item" data-target="calibration"><span class="nav-icon">⌁</span> Calibration</button>
+  </nav>
+  <div class="sidebar-foot">Project 1 · L403P1<br>Birmingham City University</div>
+</aside>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<section class="main">
+  <header class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="icon-button mobile-menu" id="menuBtn" aria-label="Open menu">☰</button><h1>Posture overview</h1></div><div class="top-actions"><span class="demo-pill">DEMO MODE · DETERMINISTIC</span><span class="live-pill"><i class="live-dot" id="liveDot"></i><span id="connectionText">Preview data</span></span></div></header>
+  <main class="content">
+    <div class="banner demo" id="notice" data-section="calibration"><strong>DEVELOPMENT PREVIEW</strong><span>Illustrative deterministic data. This is not connected to live hardware.</span></div>
+    <div class="grid overview" id="overview">
+      <article class="card status-card" id="statusCard"><div class="card-head"><div><h2>Current posture status</h2><small>Live classification</small></div><span class="badge good" id="calibrationBadge">CALIBRATED</span></div><div class="card-body"><div class="status-label">Current state</div><div class="state-row"><div class="state-orb" id="stateOrb">✓</div><div><div class="state-name" id="stateName">WITHIN</div><div class="status-caption" id="statusCaption">Within reference thresholds</div></div></div></div></article>
+      <article class="card metric"><div class="card-head"><h2>Orientation</h2><small>Degrees</small></div><div class="card-body"><div class="metric-value" id="tiltValue">6.4<small>°</small></div><div class="trend up" id="tiltTrend">Stable range</div><div class="spark" id="tiltSpark"></div></div></article>
+      <article class="card metric"><div class="card-head"><h2>Asymmetry</h2><small>Relative loading</small></div><div class="card-body"><div class="metric-value" id="asymValue">18<small>%</small></div><div class="trend up" id="asymTrend">Balanced loading</div><div class="spark" id="asymSpark"></div></div></article>
+      <article class="card metric"><div class="card-head"><h2>Session alerts</h2><small>Device uptime</small></div><div class="card-body"><div class="metric-value" id="alertsValue">3</div><div class="trend warn" id="uptimeText">Running 1h 42m</div><div class="progress"><i id="alertProgress"></i></div></div></article>
+    </div>
+    <div style="height:16px"></div>
+    <div class="grid row">
+      <article class="card chart-card" id="history"><div class="card-head"><div><h2>Posture distribution</h2><small id="chartSubtitle">Fifteen-minute session intervals</small></div><div class="chart-toolbar"><button class="seg active" id="range24">24 hours</button><button class="seg" id="rangeSession">Current session</button></div></div><div class="card-body"><div class="chart" id="chart"><i class="chart-line one"></i><i class="chart-line two"></i><i class="chart-line three"></i></div><div class="axis" id="chartAxis"><span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>24:00</span></div><div class="legend"><span><i class="dot within"></i>WITHIN</span><span><i class="dot pending"></i>PENDING</span><span><i class="dot alert"></i>ALERT</span><span><i class="dot empty"></i>EMPTY</span><span><i class="dot unknown"></i>UNKNOWN</span></div></div></article>
+      <article class="card"><div class="card-head"><div><h2>Session summary</h2><small>Current monitored period</small></div></div><div class="card-body"><div class="summary"><div class="summary-item"><span>Occupied</span><strong id="occupiedTime">1h 18m</strong></div><div class="summary-item"><span>Within</span><strong id="withinTime">58m</strong></div><div class="summary-item"><span>Pending</span><strong id="pendingTime">12m</strong></div><div class="summary-item"><span>Alerts</span><strong id="alertTime">8m</strong></div><div class="summary-item"><span>Empty</span><strong id="emptyTime">24m</strong></div><div class="summary-item"><span>Unknown</span><strong id="unknownTime">Unavailable</strong></div></div><div class="alert-panel"><div class="alert-row"><span>Alert-time share</span><strong id="alertPercent">10.3%</strong></div><div class="alert-row"><span>Buzzer</span><span class="badge good" id="buzzerBadge">MUTED OFF</span></div><div class="alert-row"><span>Seat</span><span class="badge good" id="seatBadge">OCCUPIED</span></div></div></div></article>
+    </div>
+    <div class="footer"><span>Posture-awareness interface · Not a medical diagnostic device</span><span id="updatedText">Preview updated now</span></div>
+  </main>
+</section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const demoBins=Array.from({length:96},(_,i)=>{
+  const e=(i*7)%17;
+  let within=620-(e*9),pending=45+(e%3)*14,alert=(i>56&&i<59)?210:(i%31===0?95:28),empty=(i%13===12?420:30),unknown=(i===70?75:10);
+  return [within,pending,alert,empty,unknown];
+});
+function spark(el,offset,hotIndex){
+ el.innerHTML="";
+ for(let i=0;i<16;i++){const h=18+((i*11+offset*3)%18);const b=document.createElement("i");b.style.height=h+"px";if(i===hotIndex)b.className="alert";else if(i>10)b.className="hot";el.appendChild(b)}
+}
+let activeRange="24";
+function render(){
+ spark($("tiltSpark"),3,12);spark($("asymSpark"),7,15);
+ const chart=$("chart");
+ chart.querySelectorAll(".bar-col").forEach(n=>n.remove());
+ const bins=activeRange==="24"?demoBins:demoBins.slice(-24);
+ bins.forEach((a,i)=>{
+  const total=a.reduce((x,y)=>x+y,0),col=document.createElement("div");col.className="bar-col";
+  const stack=document.createElement("div");stack.className="bar-stack";stack.style.height="88%";
+  ["within","pending","alert","empty","unknown"].forEach((name,index)=>{
+   const p=document.createElement("div");p.className="bar-part "+name;p.style.height=(a[index]/total*100)+"%";stack.appendChild(p);
+  });col.appendChild(stack);chart.appendChild(col);
+ });
+ $("updatedText").textContent="Deterministic preview · updated now";
+}
+render();
+$("range24").addEventListener("click",()=>setRange("24"));
+$("rangeSession").addEventListener("click",()=>setRange("session"));
+function setRange(range){
+ activeRange=range;
+ $("range24").classList.toggle("active",range==="24");
+ $("rangeSession").classList.toggle("active",range==="session");
+ $("chartSubtitle").textContent=range==="24"?"Fifteen-minute session intervals":"Most recent six hours";
+ $("chartAxis").innerHTML=range==="24"
+  ?"<span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>24:00</span>"
+  :"<span>-6h</span><span>-5h</span><span>-4h</span><span>-3h</span><span>-2h</span><span>-1h</span><span>Now</span>";
+ render();
+}
+function closeSidebar(){
+ $("sidebar").classList.remove("open");
+ $("sidebarBackdrop").classList.remove("open");
+}
+$("menuBtn").addEventListener("click",()=>{
+ $("sidebar").classList.toggle("open");
+ $("sidebarBackdrop").classList.toggle("open");
+});
+$("sidebarBackdrop").addEventListener("click",closeSidebar);
+document.querySelectorAll(".nav-item").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".nav-item").forEach(item=>item.classList.remove("active"));
+  button.classList.add("active");
+  const target=button.dataset.target;
+  if(target==="overview") $("overview").scrollIntoView({behavior:"smooth",block:"start"});
+  if(target==="history") $("history").scrollIntoView({behavior:"smooth",block:"start"});
+  if(target==="calibration") $("notice").scrollIntoView({behavior:"smooth",block:"center"});
+  closeSidebar();
+ });
+});
+</script>
+</body>
+</html>
